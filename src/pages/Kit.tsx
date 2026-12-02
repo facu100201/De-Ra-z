@@ -40,12 +40,13 @@ export default function Kit() {
         </div>
       </div>
 
-      <section className="wrap" style={{ padding: '16px 20px var(--sp-section)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 48px' }}>
-        <div style={{ flex: '1 1 300px', position: 'relative', display: 'flex', justifyContent: 'center', padding: '16px 0' }}>
-          <div aria-hidden="true" style={{ position: 'absolute', left: '50%', top: '50%', width: 'min(80%, 340px)', aspectRatio: '1', transform: 'translate(-50%, -50%)', borderRadius: '50%', background: 'radial-gradient(circle at 34% 26%, #EEF3E2 0 8%, #D5E3BE 42%, #BFD39F 80%, #AEC68A 100%)', boxShadow: 'inset 0 -18px 36px rgba(47,107,58,.14), 0 30px 60px rgba(47,107,58,.14)' }} />
+      <section className="wrap" style={{ padding: '28px 20px var(--sp-section)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '24px 48px' }}>
+        {/* Orbe e ilustración apilados en la misma celda del grid: el orbe ocupa espacio real y ya no se encima con el selector ni con el texto. */}
+        <div style={{ flex: '1 1 300px', position: 'relative', display: 'grid', placeItems: 'center' }}>
+          <div aria-hidden="true" style={{ gridArea: '1 / 1', width: 'min(80%, 340px)', aspectRatio: '1', borderRadius: '50%', background: 'radial-gradient(circle at 34% 26%, #EEF3E2 0 8%, #D5E3BE 42%, #BFD39F 80%, #AEC68A 100%)', boxShadow: 'inset 0 -18px 36px rgba(47,107,58,.14), 0 30px 60px rgba(47,107,58,.14)' }} />
           <div className="bub px" aria-hidden="true" style={{ '--p': '50px', width: 38, height: 38, left: '6%', top: '6%' } as CSSProperties} />
           <div className="bub px" aria-hidden="true" style={{ '--p': '90px', width: 22, height: 22, right: '10%', bottom: '14%' } as CSSProperties} />
-          <div key={sel} className="fl inn" style={{ position: 'relative', width: 'min(58%, 260px)' }}><Arte pieza={sel} /></div>
+          <div key={sel} className="fl inn" style={{ gridArea: '1 / 1', position: 'relative', width: 'min(58%, 260px)' }}><Arte pieza={sel} /></div>
         </div>
         <div style={{ flex: '1 1 340px', display: 'flex', flexDirection: 'column', gap: 14 }} aria-live="polite">
           <p className="ey">{p.badge}</p>
